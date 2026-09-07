@@ -15,6 +15,6 @@ router
   .get(porto.getPortfolioById)
   .put(verifyToken, roleGuard('ADMIN'), uploadImage.single('image'), porto.updatePortfolio);
 
-router.route('/:id').delete(porto.deletePortfolio);
+router.route('/:id').delete(verifyToken, roleGuard('ADMIN'), porto.deletePortfolio);
 
 export default router;

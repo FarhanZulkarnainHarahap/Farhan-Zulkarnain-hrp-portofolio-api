@@ -4,11 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "npx prisma generate && npx tsc",
+    "build": "prisma generate && tsc && node scripts/copy-prisma.cjs",
     "dev": "npx tsx --watch src/app.ts",
-    "start": "npm run build && node dist/app.js",
+    "start": "npm run build && node dist/src/app.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "test:guards": "npm run build && node tests/delete-guards.test.cjs"
   },
   "keywords": [],
   "author": "",

@@ -8,6 +8,6 @@ const router = Router();
 router.get('/', doc.getAllDocuments);
 router.get('/all', doc.getDocumentsALL);
 router.post('/', verifyToken, roleGuard('ADMIN'), docUpload.single('file'), doc.createDocument);
-router.delete('/:id', doc.deleteDocument);
+router.delete('/:id', verifyToken, roleGuard('ADMIN'), doc.deleteDocument);
 
 export default router;
