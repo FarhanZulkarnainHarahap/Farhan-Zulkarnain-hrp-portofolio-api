@@ -4589,6 +4589,7 @@ export namespace Prisma {
     caseResult: number
     tags: number
     features: number
+    images: number
     createdAt: number
     _all: number
   }
@@ -4635,6 +4636,7 @@ export namespace Prisma {
     caseResult?: true
     tags?: true
     features?: true
+    images?: true
     createdAt?: true
     _all?: true
   }
@@ -4724,6 +4726,7 @@ export namespace Prisma {
     caseResult: string | null
     tags: string[]
     features: string[]
+    images: JsonValue
     createdAt: Date
     _count: PortfolioCountAggregateOutputType | null
     _min: PortfolioMinAggregateOutputType | null
@@ -4757,6 +4760,7 @@ export namespace Prisma {
     caseResult?: boolean
     tags?: boolean
     features?: boolean
+    images?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["portfolio"]>
 
@@ -4773,6 +4777,7 @@ export namespace Prisma {
     caseResult?: boolean
     tags?: boolean
     features?: boolean
+    images?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["portfolio"]>
 
@@ -4789,6 +4794,7 @@ export namespace Prisma {
     caseResult?: boolean
     tags?: boolean
     features?: boolean
+    images?: boolean
     createdAt?: boolean
   }, ExtArgs["result"]["portfolio"]>
 
@@ -4805,10 +4811,11 @@ export namespace Prisma {
     caseResult?: boolean
     tags?: boolean
     features?: boolean
+    images?: boolean
     createdAt?: boolean
   }
 
-  export type PortfolioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "imageUrl" | "demoUrl" | "repoUrl" | "caseType" | "caseProblem" | "caseSolution" | "caseResult" | "tags" | "features" | "createdAt", ExtArgs["result"]["portfolio"]>
+  export type PortfolioOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "title" | "description" | "imageUrl" | "demoUrl" | "repoUrl" | "caseType" | "caseProblem" | "caseSolution" | "caseResult" | "tags" | "features" | "images" | "createdAt", ExtArgs["result"]["portfolio"]>
 
   export type $PortfolioPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Portfolio"
@@ -4826,6 +4833,7 @@ export namespace Prisma {
       caseResult: string | null
       tags: string[]
       features: string[]
+      images: Prisma.JsonValue
       createdAt: Date
     }, ExtArgs["result"]["portfolio"]>
     composites: {}
@@ -5262,6 +5270,7 @@ export namespace Prisma {
     readonly caseResult: FieldRef<"Portfolio", 'String'>
     readonly tags: FieldRef<"Portfolio", 'String[]'>
     readonly features: FieldRef<"Portfolio", 'String[]'>
+    readonly images: FieldRef<"Portfolio", 'Json'>
     readonly createdAt: FieldRef<"Portfolio", 'DateTime'>
   }
     
@@ -7766,6 +7775,7 @@ export namespace Prisma {
     caseResult: 'caseResult',
     tags: 'tags',
     features: 'features',
+    images: 'images',
     createdAt: 'createdAt'
   };
 
@@ -7804,6 +7814,13 @@ export namespace Prisma {
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
   export const QueryMode: {
     default: 'default',
     insensitive: 'insensitive'
@@ -7818,6 +7835,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -7899,6 +7925,20 @@ export namespace Prisma {
    * Reference to a field of type 'Int[]'
    */
   export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -8153,6 +8193,7 @@ export namespace Prisma {
     caseResult?: StringNullableFilter<"Portfolio"> | string | null
     tags?: StringNullableListFilter<"Portfolio">
     features?: StringNullableListFilter<"Portfolio">
+    images?: JsonFilter<"Portfolio">
     createdAt?: DateTimeFilter<"Portfolio"> | Date | string
   }
 
@@ -8169,6 +8210,7 @@ export namespace Prisma {
     caseResult?: SortOrderInput | SortOrder
     tags?: SortOrder
     features?: SortOrder
+    images?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -8188,6 +8230,7 @@ export namespace Prisma {
     caseResult?: StringNullableFilter<"Portfolio"> | string | null
     tags?: StringNullableListFilter<"Portfolio">
     features?: StringNullableListFilter<"Portfolio">
+    images?: JsonFilter<"Portfolio">
     createdAt?: DateTimeFilter<"Portfolio"> | Date | string
   }, "id">
 
@@ -8204,6 +8247,7 @@ export namespace Prisma {
     caseResult?: SortOrderInput | SortOrder
     tags?: SortOrder
     features?: SortOrder
+    images?: SortOrder
     createdAt?: SortOrder
     _count?: PortfolioCountOrderByAggregateInput
     _max?: PortfolioMaxOrderByAggregateInput
@@ -8226,6 +8270,7 @@ export namespace Prisma {
     caseResult?: StringNullableWithAggregatesFilter<"Portfolio"> | string | null
     tags?: StringNullableListFilter<"Portfolio">
     features?: StringNullableListFilter<"Portfolio">
+    images?: JsonWithAggregatesFilter<"Portfolio">
     createdAt?: DateTimeWithAggregatesFilter<"Portfolio"> | Date | string
   }
 
@@ -8610,6 +8655,7 @@ export namespace Prisma {
     caseResult?: string | null
     tags?: PortfolioCreatetagsInput | string[]
     features?: PortfolioCreatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -8626,6 +8672,7 @@ export namespace Prisma {
     caseResult?: string | null
     tags?: PortfolioCreatetagsInput | string[]
     features?: PortfolioCreatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -8642,6 +8689,7 @@ export namespace Prisma {
     caseResult?: NullableStringFieldUpdateOperationsInput | string | null
     tags?: PortfolioUpdatetagsInput | string[]
     features?: PortfolioUpdatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8658,6 +8706,7 @@ export namespace Prisma {
     caseResult?: NullableStringFieldUpdateOperationsInput | string | null
     tags?: PortfolioUpdatetagsInput | string[]
     features?: PortfolioUpdatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8674,6 +8723,7 @@ export namespace Prisma {
     caseResult?: string | null
     tags?: PortfolioCreatetagsInput | string[]
     features?: PortfolioCreatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: Date | string
   }
 
@@ -8690,6 +8740,7 @@ export namespace Prisma {
     caseResult?: NullableStringFieldUpdateOperationsInput | string | null
     tags?: PortfolioUpdatetagsInput | string[]
     features?: PortfolioUpdatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -8706,6 +8757,7 @@ export namespace Prisma {
     caseResult?: NullableStringFieldUpdateOperationsInput | string | null
     tags?: PortfolioUpdatetagsInput | string[]
     features?: PortfolioUpdatefeaturesInput | string[]
+    images?: JsonNullValueInput | InputJsonValue
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
@@ -9151,6 +9203,29 @@ export namespace Prisma {
     _min?: NestedIntFilter<$PrismaModel>
     _max?: NestedIntFilter<$PrismaModel>
   }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
 
   export type PortfolioCountOrderByAggregateInput = {
     id?: SortOrder
@@ -9165,6 +9240,7 @@ export namespace Prisma {
     caseResult?: SortOrder
     tags?: SortOrder
     features?: SortOrder
+    images?: SortOrder
     createdAt?: SortOrder
   }
 
@@ -9194,6 +9270,32 @@ export namespace Prisma {
     caseSolution?: SortOrder
     caseResult?: SortOrder
     createdAt?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
   }
 
   export type DocumentCountOrderByAggregateInput = {
@@ -9527,6 +9629,29 @@ export namespace Prisma {
     gt?: number | FloatFieldRefInput<$PrismaModel>
     gte?: number | FloatFieldRefInput<$PrismaModel>
     not?: NestedFloatFilter<$PrismaModel> | number
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
 

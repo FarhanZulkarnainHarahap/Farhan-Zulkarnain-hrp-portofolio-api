@@ -2,6 +2,7 @@ import { Request, Response } from 'express';
 import { prisma } from '../configs/prisma';
 import cloudinary from '../configs/cloudinary';
 import fs, { unlink } from 'fs/promises'; 
+import { ImagesInputError, parseImagesField } from './portfolioImages';
 
 const splitListValue = (value?: unknown): string[] => {
   if (Array.isArray(value)) {
@@ -36,6 +37,8 @@ export async function createPortfolio(req: Request, res: Response): Promise<void
       res.status(400).json({ success: false, error: "Image is required" });
       return;
     }
+    // Optional gallery (validated before anything is uploaded).
+    const images = parseImagesField(req.body.images);
  console.log("API Key:", cloudinary.config().api_key);
     // 1. Upload ke Cloudinary
     const result = await cloudinary.uploader.upload(file.path, {
@@ -59,11 +62,17 @@ export async function createPortfolio(req: Request, res: Response): Promise<void
         caseResult: optionalText(caseResult),
         tags: splitListValue(tags),
         features: splitListValue(features),
+        images: images ?? [],
       } as any,
     });
 
     res.status(201).json({ success: true, data });
   } catch (error) {
+    if (error instanceof ImagesInputError) {
+      if (req.file) await unlink(req.file.path).catch(() => {});
+      res.status(400).json({ success: false, error: error.message });
+      return;
+    }
     res.status(500).json({ 
       success: false, 
       error: error instanceof Error ? error.message : "Gagal membuat portofolio" 
@@ -114,6 +123,9 @@ export async function updatePortfolio(req: Request, res: Response): Promise<void
       tags: splitListValue(tags),
       features: splitListValue(features),
     };
+    // Gallery edits (order, alt, caption, removal); absent field = list unchanged.
+    const images = parseImagesField(req.body.images);
+    if (images !== undefined) updateData.images = images;
 
     if (file) {
       const result = await cloudinary.uploader.upload(file.path, {
@@ -132,6 +144,10 @@ export async function updatePortfolio(req: Request, res: Response): Promise<void
     res.status(200).json({ success: true, data });
   } catch (error) {
     if (req.file) await unlink(req.file.path).catch(() => {});
+    if (error instanceof ImagesInputError) {
+      res.status(400).json({ success: false, error: error.message });
+      return;
+    }
     res.status(500).json({ success: false, error: "Update failed" });
   }
 }

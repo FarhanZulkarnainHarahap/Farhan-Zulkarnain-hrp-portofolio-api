@@ -78,6 +78,8 @@ model Portfolio {
   caseResult  String?  @db.Text
   tags        String[] @default([])
   features    String[] @default([])
+  // Gallery after the cover: [{ url, alt, caption, width, height }] in display order.
+  images      Json     @default("[]")
   createdAt   DateTime @default(now())
 }
 
